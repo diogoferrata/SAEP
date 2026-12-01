@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Visão geral{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PAINEL DA CLÍNICA</p>
+        <h1>Olá, {{ g.user.full_name.split(' ')[0] }} <span class="wave">👋</span></h1>
+        <p class="muted">Acompanhe a rotina e acesse rapidamente os recursos.</p>
+    </div>
+</div>
+<section class="quick-grid">
+    <a class="quick-card accent-green" href="{{ url_for('tutor_new') }}">
+        <span class="quick-icon">＋</span><span class="quick-title">Cadastrar tutor</span>
+        <span class="quick-description">Registre os dados de um responsável.</span>
+        <span class="card-arrow">→</span>
+    </a>
+    <a class="quick-card accent-blue" href="{{ url_for('pets') }}">
+        <span class="quick-icon">♡</span><span class="quick-title">Gerenciar pets</span>
+        <span class="quick-description">Cadastre animais associados a tutores.</span>
+        <span class="card-arrow">→</span>
+    </a>
+    <a class="quick-card accent-orange" href="{{ url_for('appointments') }}">
+        <span class="quick-icon">▦</span><span class="quick-title">Agendamentos</span>
+        <span class="quick-description">Consulte e atualize as consultas.</span>
+        <span class="card-arrow">→</span>
+    </a>
+</section>
+<section class="content-card">
+    <div class="section-heading">
+        <div><p class="eyebrow">AGENDA</p><h2>Próximos atendimentos</h2></div>
+        <a class="text-link" href="{{ url_for('appointments') }}">Ver todos →</a>
+    </div>
+    {% if upcoming %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Data</th><th>Pet</th><th>Tutor</th><th>Motivo</th></tr></thead>
+            <tbody>
+            {% for item in upcoming %}
+            <tr>
+                <td>{{ item.appointment_date }}</td><td class="strong">{{ item.pet_name }}</td>
+                <td>{{ item.tutor_name }}</td><td>{{ item.reason }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">Nenhum atendimento futuro cadastrado.</p>
+    {% endif %}
+</section>
+{% endblock %}

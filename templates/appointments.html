@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Agendamentos{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">AGENDA</p><h1>Agendamentos</h1>
+    <p class="muted">Consultas organizadas por mês, com os dados do tutor e do pet.</p>
+</div>
+<section class="content-card form-card">
+    <div class="section-heading"><div><p class="eyebrow">NOVO REGISTRO</p><h2>Agendar consulta</h2></div></div>
+    {% if pets %}
+    <form method="post" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="pet_id">Pet · tutor</label>
+            <select id="pet_id" name="pet_id" required><option value="">Selecione</option>{% for pet in pets %}<option value="{{ pet.id }}">{{ pet.name }} · {{ pet.tutor_name }}</option>{% endfor %}</select>
+        </div>
+        <div class="field">
+            <label for="appointment_date">Data</label>
+            <input id="appointment_date" name="appointment_date" type="date" required>
+        </div>
+        <div class="field">
+            <label for="reason">Motivo</label>
+            <input id="reason" name="reason" required maxlength="200" placeholder="Ex.: Consulta de rotina">
+        </div>
+        <button class="button button-primary" type="submit">Agendar</button>
+    </form>
+    {% else %}
+    <p class="empty-state">Cadastre um pet antes de criar um agendamento.</p>
+    <a class="button button-primary" href="{{ url_for('pets') }}">Cadastrar pet</a>
+    {% endif %}
+</section>
+<section class="content-card">
+    <div class="section-heading"><div><p class="eyebrow">AGENDA COMPLETA</p><h2>Consultas por mês</h2></div><span class="small muted">{{ appointments|length }} registros</span></div>
+    <div class="table-wrap">
+        <table class="appointment-table">
+            <thead><tr><th>Data</th><th>Pet</th><th>Tutor</th><th>Contato / endereço</th><th>Motivo / status</th><th></th></tr></thead>
+            <tbody>
+            {% for item in appointments %}
+            <tr>
+                <td class="strong">{{ item.appointment_date }}</td>
+                <td><span class="strong">{{ item.pet_name }}</span><br><span class="small muted">{{ item.pet_species }} · {{ item.pet_breed }} · {{ 'Fêmea' if item.pet_sex == 'F' else 'Macho' }}</span><br><span class="small muted">Nasc. {{ item.pet_birth_date }}</span></td>
+                <td><span class="strong">{{ item.tutor_name }}</span><br><span class="private-value">{{ item.tutor_cpf_masked }}</span></td>
+                <td>{{ item.tutor_email }}<br><span class="small muted">{{ item.tutor_phone }}</span><br><span class="small muted">{{ item.tutor_address }}</span></td>
+                <td>{{ item.reason }}<br><span class="status">{{ item.status }}</span></td>
+                <td><a class="text-link" href="{{ url_for('appointment_edit', appointment_id=item.appointment_id) }}">Alterar data</a></td>
+            </tr>
+            {% else %}<tr><td colspan="6" class="empty-state">Nenhum agendamento cadastrado.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<section class="login-card">
+    <div class="brand brand-dark">VetCare<span>.</span></div>
+    <p class="eyebrow">PORTAL DA CLÍNICA</p>
+    <h1>Bem-vindo de volta</h1>
+    <p class="muted">Entre para acessar os atendimentos e cadastros.</p>
+    <form method="post" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="username">Usuário</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary button-wide" type="submit">Entrar no sistema</button>
+    </form>
+    <p class="login-footnote">Sessão protegida com expiração automática após 30 minutos.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+erDiagram
+    USERS {
+        INTEGER id PK
+        TEXT username UK
+        TEXT full_name
+        TEXT password_hash
+        TEXT created_at
+    }
+
+    TUTORS {
+        INTEGER id PK
+        TEXT full_name
+        TEXT cpf_encrypted
+        TEXT cpf_index UK
+        TEXT email
+        TEXT phone
+        TEXT address
+        TEXT created_at
+    }
+
+    PETS {
+        INTEGER id PK
+        INTEGER tutor_id FK
+        TEXT name
+        TEXT species
+        TEXT breed
+        TEXT birth_date
+        TEXT sex
+        TEXT created_at
+    }
+
+    APPOINTMENTS {
+        INTEGER id PK
+        INTEGER pet_id FK
+        TEXT appointment_date
+        TEXT reason
+        TEXT status
+        TEXT created_at
+    }
+
+    TUTORS ||--o{ PETS : "responsavel por"
+    PETS ||--o{ APPOINTMENTS : "recebe"

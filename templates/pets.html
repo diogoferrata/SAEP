@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Pets{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">CADASTROS</p><h1>Pets</h1>
+    <p class="muted">Todo pet deve estar associado a um tutor cadastrado.</p>
+</div>
+<section class="content-card form-card">
+    <div class="section-heading"><div><p class="eyebrow">NOVO CADASTRO</p><h2>Adicionar pet</h2></div></div>
+    {% if tutors %}
+    <form method="post" class="form-grid">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="name">Nome do pet</label>
+            <input id="name" name="name" required maxlength="100">
+        </div>
+        <div class="field">
+            <label for="tutor_id">Tutor responsável</label>
+            <select id="tutor_id" name="tutor_id" required>
+                <option value="">Selecione um tutor</option>
+                {% for tutor in tutors %}<option value="{{ tutor.id }}">{{ tutor.full_name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="species">Espécie</label>
+            <input id="species" name="species" required maxlength="60" placeholder="Ex.: Cão">
+        </div>
+        <div class="field">
+            <label for="breed">Raça</label>
+            <input id="breed" name="breed" required maxlength="80">
+        </div>
+        <div class="field">
+            <label for="birth_date">Data de nascimento</label>
+            <input id="birth_date" name="birth_date" type="date" required>
+        </div>
+        <div class="field">
+            <label for="sex">Sexo</label>
+            <select id="sex" name="sex" required><option value="">Selecione</option><option value="F">Fêmea</option><option value="M">Macho</option></select>
+        </div>
+        <div class="field field-wide form-actions"><button class="button button-primary" type="submit">Salvar pet</button></div>
+    </form>
+    {% else %}
+    <p class="empty-state">Cadastre um tutor antes de adicionar um pet.</p>
+    <a class="button button-primary" href="{{ url_for('tutor_new') }}">Cadastrar tutor</a>
+    {% endif %}
+</section>
+<section class="content-card">
+    <div class="section-heading"><div><p class="eyebrow">REGISTROS</p><h2>Pets cadastrados</h2></div></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Pet</th><th>Espécie / raça</th><th>Nascimento</th><th>Sexo</th><th>Tutor</th></tr></thead>
+            <tbody>
+            {% for pet in pets %}
+            <tr><td class="strong">{{ pet.name }}</td><td>{{ pet.species }} · {{ pet.breed }}</td><td>{{ pet.birth_date }}</td><td>{{ 'Fêmea' if pet.sex == 'F' else 'Macho' }}</td><td>{{ pet.tutor_name }}</td></tr>
+            {% else %}<tr><td colspan="5" class="empty-state">Nenhum pet cadastrado.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

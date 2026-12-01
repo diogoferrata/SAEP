@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <a class="back-link" href="{{ url_for('tutors') }}">← Voltar aos tutores</a>
+    <p class="eyebrow">CADASTROS</p><h1>{{ title }}</h1>
+    <p class="muted">O CPF é criptografado antes de ser armazenado.</p>
+</div>
+<section class="content-card form-card">
+    <form method="post" class="form-grid">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field field-wide">
+            <label for="full_name">Nome completo</label>
+            <input id="full_name" name="full_name" value="{{ request.form.get('full_name', tutor.full_name if tutor else '') }}" required maxlength="120">
+        </div>
+        <div class="field">
+            <label for="cpf">CPF{% if tutor %} <span class="muted">(atual: {{ tutor.cpf_masked }})</span>{% endif %}</label>
+            <input id="cpf" name="cpf" inputmode="numeric" placeholder="{% if tutor %}Deixe em branco para manter{% else %}Somente números{% endif %}" {% if not tutor %}required{% endif %} pattern="[0-9.\-/ ]{11,14}">
+        </div>
+        <div class="field">
+            <label for="phone">Telefone</label>
+            <input id="phone" name="phone" value="{{ request.form.get('phone', tutor.phone if tutor else '') }}" required maxlength="30">
+        </div>
+        <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" value="{{ request.form.get('email', tutor.email if tutor else '') }}" required maxlength="160">
+        </div>
+        <div class="field">
+            <label for="address">Endereço</label>
+            <input id="address" name="address" value="{{ request.form.get('address', tutor.address if tutor else '') }}" required maxlength="200">
+        </div>
+        <div class="field field-wide form-actions">
+            <a class="button button-quiet" href="{{ url_for('tutors') }}">Cancelar</a>
+            <button class="button button-primary" type="submit">Salvar tutor</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

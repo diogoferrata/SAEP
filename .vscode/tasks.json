@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "VetCare: iniciar servidor Flask",
+			"type": "shell",
+			"command": "C:\\Users\\Instrutor\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$python"
+			],
+			"group": "build"
+		}
+	]
+}
